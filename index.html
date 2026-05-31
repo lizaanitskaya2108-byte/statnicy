@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Štátnicové Okruhy – FTI Príprava</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #3b82f6;
+    --accent2: #8b5cf6;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  .header-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header p { color: var(--text2); font-size: 13px; margin-top: 2px; }
+
+  .search-box {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 16px;
+    min-width: 220px;
+  }
+
+  .search-box input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    width: 100%;
+  }
+
+  .search-box input::placeholder { color: var(--text3); }
+
+  /* LAYOUT */
+  .layout {
+    display: flex;
+    min-height: calc(100vh - 73px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: sticky;
+    top: 73px;
+    height: calc(100vh - 73px);
+    overflow-y: auto;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 0 20px 12px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active {
+    background: rgba(59,130,246,0.1);
+    border-left-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .nav-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .nav-item.active .nav-num {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    padding: 32px;
+    max-width: calc(100% - 280px);
+    overflow-x: hidden;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* OKRUH HEADER */
+  .okruh-header {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .okruh-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .okruh-num-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 64px;
+    font-weight: 700;
+    color: rgba(59,130,246,0.1);
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+  }
+
+  .okruh-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+    max-width: 80%;
+  }
+
+  .okruh-subtitle {
+    color: var(--text2);
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .cards-grid.full { grid-template-columns: 1fr; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-must { border-top: 3px solid var(--accent); }
+  .card-should { border-top: 3px solid var(--accent3); }
+  .card-case { border-top: 3px solid var(--accent4); }
+  .card-practical { border-top: 3px solid var(--accent2); }
+  .card-task { border-top: 3px solid var(--accent5); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .card-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .icon-must { background: rgba(59,130,246,0.15); }
+  .icon-should { background: rgba(16,185,129,0.15); }
+  .icon-case { background: rgba(245,158,11,0.15); }
+  .icon-practical { background: rgba(139,92,246,0.15); }
+  .icon-task { background: rgba(239,68,68,0.15); }
+
+  .card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .label-must { color: var(--accent); }
+  .label-should { color: var(--accent3); }
+  .label-case { color: var(--accent4); }
+  .label-practical { color: var(--accent2); }
+  .label-task { color: var(--accent5); }
+
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card ul li {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--text3);
+    font-size: 12px;
+  }
+
+  .card-must ul li::before { color: var(--accent); }
+  .card-should ul li::before { color: var(--accent3); }
+  .card-case ul li::before { color: var(--accent4); }
+  .card-practical ul li::before { color: var(--accent2); }
+
+  /* Formula box */
+  .formula-box {
+    background: rgba(15,23,42,0.8);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #93c5fd;
+    margin: 8px 0;
+    line-height: 1.6;
+  }
+
+  /* Case study special */
+  .case-study {
+    background: rgba(245,158,11,0.05);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+  }
+
+  .case-study h4 {
+    color: var(--accent4);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .case-task {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--text);
+    border-left: 3px solid var(--accent4);
+    line-height: 1.6;
+  }
+
+  .case-solution {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  .case-solution strong { color: var(--text); }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 2px;
+  }
+
+  .tag-blue { background: rgba(59,130,246,0.15); color: #93c5fd; }
+  .tag-green { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+  .tag-yellow { background: rgba(245,158,11,0.15); color: #fcd34d; }
+  .tag-purple { background: rgba(139,92,246,0.15); color: #c4b5fd; }
+  .tag-red { background: rgba(239,68,68,0.15); color: #fca5a5; }
+
+  /* Practical examples */
+  .practical-item {
+    background: rgba(139,92,246,0.05);
+    border: 1px solid rgba(139,92,246,0.2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 6px 0;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  .practical-item strong { color: #c4b5fd; }
+
+  /* Keyword highlight */
+  .kw { color: #60a5fa; font-weight: 600; }
+  .kw-g { color: #6ee7b7; font-weight: 600; }
+  .kw-y { color: #fcd34d; font-weight: 600; }
+  .kw-r { color: #fca5a5; font-weight: 600; }
+  .kw-p { color: #c4b5fd; font-weight: 600; }
+
+  /* Progress */
+  .progress-bar-container {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 24px;
+  }
+
+  .progress-seg {
+    height: 4px;
+    flex: 1;
+    background: var(--border);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .progress-seg.done { background: var(--accent); }
+  .progress-seg:hover { background: var(--accent2); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* Home */
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .home-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .home-card:hover {
+    border-color: var(--accent);
+    background: rgba(59,130,246,0.05);
+    transform: translateY(-2px);
+  }
+
+  .home-card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .home-card-title {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.4;
+  }
+
+  .tip-box {
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.25);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #6ee7b7;
+    line-height: 1.6;
+  }
+
+  .warn-box {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: #fcd34d;
+    line-height: 1.5;
+  }
+
+  .nav-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text2);
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-btn.primary { background: var(--accent); color: white; border-color: var(--accent); }
+  .nav-btn.primary:hover { background: #2563eb; }
+
+  @media (max-width: 1024px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .home-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+
+  /* MOBILE IMPROVEMENTS */
+  .mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (max-width: 1024px) {
+    .header {
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .search-box {
+      margin-left: 0;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .main {
+      max-width: 100%;
+    }
+
+    .cards-grid { grid-template-columns: 1fr; }
+    .home-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 760px) {
+    html, body {
+      overflow-x: hidden;
+    }
+
+    * {
+      min-width: 0;
+    }
+
+    .header {
+      position: static;
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .header p {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .header-badge {
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 6px 12px;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+
+    .layout {
+      display: block;
+      min-height: auto;
+    }
+
+    .sidebar {
+      display: none;
+      width: 100%;
+      min-width: 0;
+      position: static;
+      top: auto;
+      height: auto;
+      max-height: none;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0 14px;
+    }
+
+    .sidebar.open {
+      display: block;
+    }
+
+    .sidebar-title {
+      padding: 0 16px 10px;
+    }
+
+    .nav-item {
+      padding: 12px 16px;
+      font-size: 14px;
+      border-left-width: 4px;
+    }
+
+    .nav-num {
+      width: 28px;
+      height: 28px;
+    }
+
+    .main {
+      width: 100%;
+      max-width: 100%;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .okruh-header {
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .okruh-title {
+      font-size: 18px;
+      max-width: 100%;
+      padding-right: 0;
+    }
+
+    .okruh-subtitle {
+      font-size: 13px;
+      line-height: 1.5;
+      max-width: 100%;
+    }
+
+    .okruh-num-big {
+      display: none;
+    }
+
+    .cards-grid,
+    .home-grid,
+    .cards-grid.full {
+      grid-template-columns: 1fr !important;
+      gap: 12px;
+    }
+
+    .card {
+      padding: 16px;
+    }
+
+    .card-header {
+      align-items: flex-start;
+    }
+
+    .card ul li,
+    .case-task,
+    .case-solution,
+    .practical-item,
+    .formula-box,
+    .warn-box,
+    .tip-box,
+    .home-card-title {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .home-card {
+      padding: 16px;
+    }
+
+    .home-card-num {
+      font-size: 24px;
+    }
+
+    .nav-buttons {
+      flex-wrap: wrap;
+      margin-top: 16px;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 12px 14px;
+    }
+
+    .progress-bar-container {
+      flex-wrap: wrap;
+    }
+
+    /* inline 2-column blocks inside cards */
+    div[style*="grid-template-columns:1fr 1fr"],
+    div[style*="grid-template-columns: 1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+    }
+
+    /* cards manually stretched across 2 columns should return to 1 column */
+    [style*="grid-column: span 2"] {
+      grid-column: auto !important;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .header {
+      padding: 14px;
+    }
+
+    .main {
+      padding: 14px;
+    }
+
+    .card,
+    .okruh-header,
+    .home-card {
+      border-radius: 10px;
+    }
+
+    .card ul li {
+      font-size: 13px;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-badge">ŠZS 2025/2026</div>
+  </div>
+  <button class="mobile-menu-btn" onclick="toggleSidebar()">☰ Menu</button>
+  <div>
+    <h1>Finančné Trhy & Investovanie</h1>
+    <p>Kompletný konspekt pre štátnicové okruhy · 16 okruhov</p>
+  </div>
+  <div class="search-box">
+    <span style="color:var(--text3)">🔍</span>
+    <input type="text" id="searchInput" placeholder="Hľadaj okruh..." onkeyup="searchOkruhy(this.value)">
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-title">Okruhy</div>
+    <div class="nav-item active" onclick="showSection('home')">
+      <div class="nav-num">⌂</div>
+      Prehľad
+    </div>
+    <div id="nav-1" class="nav-item" onclick="showSection(1)"><div class="nav-num">1</div>Fundamentálna analýza</div>
+    <div id="nav-2" class="nav-item" onclick="showSection(2)"><div class="nav-num">2</div>Technická analýza</div>
+    <div id="nav-3" class="nav-item" onclick="showSection(3)"><div class="nav-num">3</div>Dlhopisy</div>
+    <div id="nav-4" class="nav-item" onclick="showSection(4)"><div class="nav-num">4</div>Kolektívne investovanie</div>
+    <div id="nav-5" class="nav-item" onclick="showSection(5)"><div class="nav-num">5</div>Ekonometria</div>
+    <div id="nav-6" class="nav-item" onclick="showSection(6)"><div class="nav-num">6</div>Transmisný mechanizmus</div>
+    <div id="nav-7" class="nav-item" onclick="showSection(7)"><div class="nav-num">7</div>Peňažná zásoba</div>
+    <div id="nav-8" class="nav-item" onclick="showSection(8)"><div class="nav-num">8</div>Peňažná rovnováha</div>
+    <div id="nav-9" class="nav-item" onclick="showSection(9)"><div class="nav-num">9</div>Platobná bilancia</div>
+    <div id="nav-10" class="nav-item" onclick="showSection(10)"><div class="nav-num">10</div>ALM – Riadenie aktív</div>
+    <div id="nav-11" class="nav-item" onclick="showSection(11)"><div class="nav-num">11</div>Projektové financovanie</div>
+    <div id="nav-12" class="nav-item" onclick="showSection(12)"><div class="nav-num">12</div>Poistný trh – cykly</div>
+    <div id="nav-13" class="nav-item" onclick="showSection(13)"><div class="nav-num">13</div>Asymetria informácií</div>
+    <div id="nav-14" class="nav-item" onclick="showSection(14)"><div class="nav-num">14</div>Zaistenie</div>
+    <div id="nav-15" class="nav-item" onclick="showSection(15)"><div class="nav-num">15</div>Globálny zaistný trh</div>
+    <div id="nav-16" class="nav-item" onclick="showSection(16)"><div class="nav-num">16</div>Manažment rizika</div>
+  </div>
+
+  <div class="main">
+
+    <!-- HOME -->
+    <div id="section-home" class="section active">
+      <div class="okruh-header" style="background: linear-gradient(135deg, #0f172a, #1e1b4b);">
+        <div class="okruh-title" style="font-size:24px; max-width:100%">🎓 Štátnicový Konspekt – FTI</div>
+        <div class="okruh-subtitle" style="margin-top:12px">Akademický rok 2025/2026 · Inžinierske štúdium · 16 okruhov</div>
+        <div class="tip-box" style="margin-top:20px">
+          💡 <strong>Ako používať tento konspekt:</strong> Každý okruh obsahuje (1) 🔴 Čo MUSÍŠ vedieť, (2) 🟢 Čo je výhodné vedieť, (3) 📚 Prípadovú štúdiu ak existuje, (4) 💜 Praktické príklady „ak X → Y". Klikni na okruh v bočnom menu alebo na kartu nižšie.
+        </div>
+      </div>
+      <div class="home-grid" id="homeGrid">
+        <div class="home-card" onclick="showSection(1)"><div class="home-card-num">01</div><div class="home-card-title">Fundamentálna analýza</div></div>
+        <div class="home-card" onclick="showSection(2)"><div class="home-card-num">02</div><div class="home-card-title">Technická analýza</div></div>
+        <div class="home-card" onclick="showSection(3)"><div class="home-card-num">03</div><div class="home-card-title">Dlhopisy</div></div>
+        <div class="home-card" onclick="showSection(4)"><div class="home-card-num">04</div><div class="home-card-title">Kolektívne investovanie & Portfólio</div></div>
+        <div class="home-card" onclick="showSection(5)"><div class="home-card-num">05</div><div class="home-card-title">Ekonometria & Časové rady</div></div>
+        <div class="home-card" onclick="showSection(6)"><div class="home-card-num">06</div><div class="home-card-title">Transmisný mechanizmus MP</div></div>
+        <div class="home-card" onclick="showSection(7)"><div class="home-card-num">07</div><div class="home-card-title">Peňažná zásoba & Monetárna báza</div></div>
+        <div class="home-card" onclick="showSection(8)"><div class="home-card-num">08</div><div class="home-card-title">Peňažná rovnováha</div></div>
+        <div class="home-card" onclick="showSection(9)"><div class="home-card-num">09</div><div class="home-card-title">Platobná bilancia & MMF</div></div>
+        <div class="home-card" onclick="showSection(10)"><div class="home-card-num">10</div><div class="home-card-title">ALM – Riadenie aktív a pasív</div></div>
+        <div class="home-card" onclick="showSection(11)"><div class="home-card-num">11</div><div class="home-card-title">Projektové financovanie</div></div>
+        <div class="home-card" onclick="showSection(12)"><div class="home-card-num">12</div><div class="home-card-title">Poistný trh – cykly & asymetria</div></div>
+        <div class="home-card" onclick="showSection(13)"><div class="home-card-num">13</div><div class="home-card-title">Morálny hazard & Nepr. výber</div></div>
+        <div class="home-card" onclick="showSection(14)"><div class="home-card-num">14</div><div class="home-card-title">Zaistenie – konštrukcie</div></div>
+        <div class="home-card" onclick="showSection(15)"><div class="home-card-num">15</div><div class="home-card-title">Globálny zaistný trh & ART</div></div>
+        <div class="home-card" onclick="showSection(16)"><div class="home-card-num">16</div><div class="home-card-title">Manažment rizika vo fin. inšt.</div></div>
+      </div>
+    </div>
+
+    <!-- OKRUH 1 -->
+    <div id="section-1" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">01</div>
+        <div class="okruh-title">Fundamentálna analýza na finančných trhoch</div>
+        <div class="okruh-subtitle">Členenie, hlavné princípy, praktická aplikácia. Vplyv makroekonomických a mikroekonomických fundamentov na vnútornú hodnotu akcií.</div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header">
+            <div class="card-icon icon-task">📋</div>
+            <span class="card-label label-task">Zadanie otázky</span>
+          </div>
+          <ul>
+            <li>Čo je fundamentálna analýza a aký je jej cieľ?</li>
+            <li>Aké sú 3 úrovne (makro, odvetvová, mikroekonomická)?</li>
+            <li>Aké makrofaktory ovplyvňujú akciový trh?</li>
+            <li>Kde sa FA nachádza v investičnom procese?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header">
+            <div class="card-icon icon-must">🔴</div>
+            <span class="card-label label-must">MUSÍŠ vedieť</span>
+          </div>
+          <ul>
+            <li><span class="kw">FA</span> = zodpovedá, či cena akcie = vnútorná hodnota → kedy kúpiť/predať</li>
+            <li><span class="kw">3 úrovne:</span> Makroekonomická → Odvetvová → Mikroekonomická</li>
+            <li><span class="kw">6 makrofaktorov:</span> HDP, fiškálna politika, M2, úrokové sadzby, inflácia, medzinárodný pohyb kap.</li>
+            <li><span class="kw">Etapy inv. procesu:</span> stanovenie politiky → analýza CP → zostavenie portfólia → revízia → hodnotenie</li>
+            <li><span class="kw">HDP & AT:</span> dlhodobo kopírujú sa, strednodobo AT predbieha ekonomiku (leading indicator)</li>
+            <li><span class="kw">Odvetvová citlivosť:</span> cyklické / neutrálne / anticyklické odvetvia</li>
+            <li><span class="kw">Mikroanalýza:</span> analýza spoločnosti – P/E, EPS, ROE, dividendy</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header">
+            <div class="card-icon icon-should">🟢</div>
+            <span class="card-label label-should">Výhodné vedieť</span>
+          </div>
+          <ul>
+            <li>Nožnicový efekt – väzba GDP a AT sa v súčasnosti stráca</li>
+            <li>Daň z dividend (SK: 10%), daň z kapitálových ziskov, stop losses</li>
+            <li>Kvantitatívne uvoľňovanie – FED QE1-4 (2008–2020)</li>
+            <li>Teória daňového efektu, sprostredkovaného efektu, peňažnej ilúzie</li>
+            <li>Odvetvová štruktúra: monopol → stabilný kurz; množstvo výrobcov → vysoká volatilita</li>
+            <li>Nová ekonomika: IT, zdravotníctvo > ťažký priemysel v indexoch</li>
+            <li>Šrotovné – príklad fiškálneho impulzu (podpora automobilového priemyslu)</li>
+          </ul>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header">
+            <div class="card-icon icon-practical">💜</div>
+            <span class="card-label label-practical">Praktické vzťahy (AK → TAK)</span>
+          </div>
+          <ul>
+            <li>Ak <span class="kw-p">rastie HDP</span> → akciový trh rastie (dlhodobo)</li>
+            <li>Ak <span class="kw-p">zvýši daňové zaťaženie</span> → menšie dividendy → <span class="kw-r">pokles A.T.</span></li>
+            <li>Ak <span class="kw-p">znížia dane</span> → firmy reinvestujú → <span class="kw-g">rast A.T.</span></li>
+            <li>Ak <span class="kw-p">rastie M2 (ponuka peňazí)</span> → efekt likvidity → <span class="kw-g">rast A.T.</span></li>
+            <li>Ak <span class="kw-p">rastú úrokové sadzby</span> → drahé peniaze → <span class="kw-r">pokles A.T.</span></li>
+            <li>Ak <span class="kw-p">rastie inflácia</span> → rastú náklady → klesajú zisky → <span class="kw-r">pokles A.T.</span></li>
+            <li>Ak <span class="kw-p">CB robí QE (tlačí peniaze)</span> → prebytok likvidity → <span class="kw-g">rast A.T.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection('home')">⌂ Domov</button>
+        <button class="nav-btn primary" onclick="showSection(2)">Okruh 2 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 2 -->
+    <div id="section-2" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">02</div>
+        <div class="okruh-title">Technická analýza na finančných trhoch</div>
+        <div class="okruh-subtitle">Členenie, nástroje, hlavné princípy, praktická aplikácia. Špecifiká v porovnaní s fundamentálnou analýzou.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie otázky</span></div>
+          <ul>
+            <li>Čo je TA a ako sa líši od FA?</li>
+            <li>Aké sú 3 oblasti TA (trendy, formácie, ukazovatele)?</li>
+            <li>Popíš kľúčové indikátory (RSI, MACD, MA)</li>
+            <li>Čo sú Elliottove vlny? Fibonacciho reťazce?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">3 oblasti TA:</span> Analýza trendov / Analýza formácií / Analýza ukazovateľov</li>
+            <li><span class="kw">3 typy grafov:</span> Stĺpcový, Spojnicový, Sviečkový</li>
+            <li><span class="kw">Trendy:</span> Primárny (dlhodobý) / Sekundárny (3mes-1rok) / Terciárny (dni-2mes)</li>
+            <li><span class="kw">Formácie:</span> Reverzné (H&R, dvojité dno) vs Konsolidačné (trojuholníky, vlajky)</li>
+            <li><span class="kw">Support = línia podpory</span> (silný dopyt → zabraňuje ďalšiemu poklesu)</li>
+            <li><span class="kw">Rezistencia = línia odporu</span> (silná ponuka → zabraňuje rastu)</li>
+            <li><span class="kw">RSI:</span> 0-100 | &lt;30 = oversold (kúp) | &gt;70 = overbought (predaj)</li>
+            <li><span class="kw">Kĺzavý priemer:</span> nákup ak 10&gt;20&gt;40; predaj ak 40&gt;20&gt;10</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Elliottove vlny: 5 impulzných (1-5) + 3 korekčné (a,b,c) = CYKLUS 8 vĺn</li>
+            <li>Fibonacci: 23.6%, 38.2%, 50%, 61.8%, 100% – hladiny návratu ceny</li>
+            <li>Kitchenov cyklus (2-4r) / Junglarov (8-11r) / Kondratievov (50-60r)</li>
+            <li>Gannove cykly – predpovede na 10, 20, 50, 100 rokov</li>
+            <li>MACD: nákup ak nad signálnou čiarou; predaj ak pod</li>
+            <li>Sviečkové formácie: Kladivo, Visiaci muž, Ranná hviezda, Náhrobný kameň</li>
+          </ul>
+        </div>
+        <div class="card card-practical full" style="grid-column: span 2;">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Porovnanie TA vs FA</span></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px;">
+            <div>
+              <div style="color:var(--accent); font-weight:700; margin-bottom:8px; font-size:13px;">TECHNICKÁ ANALÝZA</div>
+              <ul><li>Grafy a historické ceny</li><li>Krátkodobý horizont</li><li>Pohľad dozadu</li><li>Nákupné/predajné signály</li><li>Cena odráža VŠETKY informácie</li></ul>
+            </div>
+            <div>
+              <div style="color:var(--accent3); font-weight:700; margin-bottom:8px; font-size:13px;">FUNDAMENTÁLNA ANALÝZA</div>
+              <ul><li>Finančné výkazy, ekonomika</li><li>Dlhodobý horizont</li><li>Pohľad dopredu aj dozadu</li><li>Vnútorná hodnota vs. trhová cena</li><li>Makro + odvetvie + firma</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">cena pretne MA zospodu</span> → <span class="kw-g">signál na nákup</span></li>
+            <li>Ak <span class="kw-p">cena pretne MA zhora nadol</span> → <span class="kw-r">signál na predaj</span></li>
+            <li>Ak <span class="kw-p">RSI &gt;70</span> → trh je prekúpený → <span class="kw-r">čakaj korekciu / predaj</span></li>
+            <li>Ak <span class="kw-p">RSI &lt;30</span> → trh je vypredaný → <span class="kw-g">príležitosť na nákup</span></li>
+            <li>Ak <span class="kw-p">cena dosiahne support</span> → silný dopyt → <span class="kw-g">cena môže ísť nahor</span></li>
+            <li>Ak <span class="kw-p">cena dosiahne rezistenciu</span> → silná ponuka → <span class="kw-r">cena môže padnúť</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(1)">← Okruh 1</button>
+        <button class="nav-btn primary" onclick="showSection(3)">Okruh 3 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 3 -->
+    <div id="section-3" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">03</div>
+        <div class="okruh-title">Dlhopis ako nástroj finančného trhu</div>
+        <div class="okruh-subtitle">Formy, špecifiká, faktory vplývajúce na ceny dlhopisov. Emisie, výnosy, durácia, modely oceňovania.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie / Prípadová štúdia</span></div>
+          <ul>
+            <li>Riziká na trhu obligácií (kreditné, úrokové, inflačné...)</li>
+            <li>Vzťah: cena dlhopisu vs. úroková sadzba vs. výnosnosť</li>
+            <li>Čo je durácia a ako funguje?</li>
+            <li>Prečo CB zvyšuje ÚS → aký dopad na dlhopisy?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">Kľúčový vzťah:</span> C&lt;y → P&lt;M | C=y → P=M | C&gt;y → P&gt;M</li>
+            <li><span class="kw">Keď rastú ÚS</span> → klesá cena dlhopisu (inverzný vzťah!)</li>
+            <li><span class="kw">Riziká:</span> kreditné, predčasného splatenia, zmeny ÚS, reinvestičné, likvidné, inflačné, menové</li>
+            <li><span class="kw">Rating stupne:</span> AAA (najlepší) → BBB- (posledný investičný) → pod = špekulatívny</li>
+            <li><span class="kw">Slovensko:</span> S&P = A+, Moody's = A2</li>
+            <li><span class="kw">Druhy:</span> štátne / komunálne / bankové (kryté dl.) / podnikové</li>
+            <li><span class="kw">Durácia</span> = váhovaná priem. doba splatenia; vždy ≤ lehota splatnosti; pre 0-kupón = lehota spl.</li>
+            <li><span class="kw">ARDAL</span> = agentúra vydávania štátnych dlhopisov; 2 typy aukcií: holandská a americká</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Modely oceňovania: diskontovaných výplat, trvalého rastu, reálneho výnosu, stálej výplaty</li>
+            <li>Emisný prospekt: meno, mena, objem, forma príjmu, splatnosť, emisný kurz</li>
+            <li>Tranža = časť emisie s odlišnými podmienkami</li>
+            <li>Likvidná prémia rastie s dobou splatnosti</li>
+            <li>Výnosová krivka = závislosť výnosu od doby splatnosti</li>
+            <li>Fallen angels = nízkokvalitatívne dlhopisy obchodované OTC</li>
+            <li>Rok 1980: FED ÚS až 14% → recesia + 11% nezamestnanosť</li>
+          </ul>
+        </div>
+        <div class="card card-case">
+          <div class="card-header"><div class="card-icon icon-case">📚</div><span class="card-label label-case">Prípadová štúdia</span></div>
+          <div class="case-study">
+            <h4>📌 Riziká na trhu obligácií (bola súčasťou štúdie na hodine)</h4>
+            <div class="case-task"><strong>Zadanie:</strong> CB zvýšila ÚS. Čo sa stane s cenou a výnosom dlhopisu? Aké riziká nastanú pre investora?</div>
+            <div class="case-solution">
+              <strong>Riešenie:</strong> Keď CB zvýši úrokové sadzby (reštriktívna menová politika):
+              → <strong>Cena dlhopisu KLESNE</strong> (nové dlhopisy ponúkajú vyšší kupón → staré sú menej atraktívne)
+              → <strong>Výnos VZRASTIE</strong>
+              → Nastáva: (1) <strong>Riziko zmeny ÚS</strong> – investor drží dlhopis so stratou, (2) <strong>Reinvestičné riziko</strong> – pri obnove získa vyšší výnos, (3) <strong>Likvidné riziko</strong> – predaj za nižšiu cenu. Príklad: Rok 1980 – FED zdvihol ÚS na 14% kvôli inflácii → masívny pokles cien dlhopisov.
+            </div>
+          </div>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-r">rastú ÚS</span> → <span class="kw-r">klesá cena dlhopisu</span> → výnos rastie</li>
+            <li>Ak <span class="kw-g">klesajú ÚS</span> → <span class="kw-g">rastie cena dlhopisu</span> → výnosnosť klesá</li>
+            <li>Ak <span class="kw-p">rating emitenta klesá</span> → investor požaduje vyšší spread → <span class="kw-r">cena klesá</span></li>
+            <li>Ak <span class="kw-p">dlhšia splatnosť</span> → vyšší výnos (prémia za riziko) → vyššia durácia</li>
+            <li>Ak <span class="kw-p">rastie inflácia</span> → ÚS rastú → ceny dlhopisov klesajú</li>
+            <li>Ak <span class="kw-p">kupón &gt; trhová ÚS</span> → dlhopis sa predáva NAD menovitú hodnotu</li>
+            <li>Ak <span class="kw-p">kupón &lt; trhová ÚS</span> → dlhopis sa predáva POD menovitú hodnotu</li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(2)">← Okruh 2</button>
+        <button class="nav-btn primary" onclick="showSection(4)">Okruh 4 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 4 -->
+    <div id="section-4" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">04</div>
+        <div class="okruh-title">Kolektívne investovanie, teória portfólia</div>
+        <div class="okruh-subtitle">Typy fondov, ETP, výhody/nevýhody. Výber aktív a konštrukcia portfólia podľa rizikového profilu investora.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Typy fondov a ich špecifiká</li>
+            <li>Konzervatívny vs. dynamický investor – zloženie portfólia</li>
+            <li>Hedge fondy – charakteristika, regulácia</li>
+            <li>ETF/ETP – výhody a nevýhody</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">Typy podľa rizika:</span> neriskujúci → konzervatívny → vyvážený → rastový → dynamický → špekulatívny</li>
+            <li><span class="kw">Konzervatívne port.:</span> KP peňažného trhu + dlhopisy s krátkou splatnosťou</li>
+            <li><span class="kw">Vyvážené port.:</span> 15-25% likvidné, 55-65% fixed income, 10-30% akcie</li>
+            <li><span class="kw">Agresívne port.:</span> 60-70% akcie, 10-30% dlhopisy, 10-20% opčné listy</li>
+            <li><span class="kw">Hedge fond:</span> max. 99 investorov, min. 5 mil. USD, offshore registrácia, 1-3% správa + 15-30% výkonnostná prémia</li>
+            <li><span class="kw">ETF výhody:</span> nízke poplatky (0,5%), denné obchodovanie, tracking index, daňová úspora</li>
+            <li><span class="kw">ETP</span> = ETF + ETN + ETC (komodity)</li>
+            <li><span class="kw">Diverzifikácia:</span> znižuje špecifické riziko, nie systematické (trhové)</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Hedge fund stratégie: Relative Value, Event Driven, Opportunistic</li>
+            <li>Prime broker (JP Morgan, Goldman Sachs), Administrator, Custodian</li>
+            <li>DSS (Dôchodková správcovská spoločnosť) – 2. pilier SK</li>
+            <li>Penzijné fondy: dlhodobý investor, minimálna likvidita, akumulácia + výplata anuít</li>
+            <li>Realitné fondy: „buy and hold", NOI, yield, obmedzená likvidita 1-3 roky</li>
+            <li>Selektívny model (Markowitz): averzia k riziku, efektívne portfólio</li>
+            <li>UCITS – európska regulácia pre podielové fondy; HF = non-UCITS</li>
+          </ul>
+        </div>
+        <div class="card card-case">
+          <div class="card-header"><div class="card-icon icon-case">📚</div><span class="card-label label-case">Prípadová štúdia</span></div>
+          <div class="case-study">
+            <h4>📌 Investor s určitým profilom – výber stratégie</h4>
+            <div class="case-task"><strong>Zadanie:</strong> Klient, 55-ročný, odchod do dôchodku o 10 rokov, stredné úspory, nechce stratiť viac ako 10% hodnoty. Akú stratégiu odporúčate?</div>
+            <div class="case-solution">
+              → <strong>Vyvážený až konzervatívny investor.</strong> Odporúčaná <strong>Optimálna zabezpečovacia stratégia:</strong>
+              10% peňažný trh, 20% štátne CP, 20% životné poistky, 25% investičné podiely, 25% medzinárodné akcie.
+              Cieľ: zabezpečenie na starobu, ochrana kapitálu, dlhodobý rast. Investičný horizont 10 rokov umožňuje miernu akciovú expozíciu.
+            </div>
+          </div>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">investor je konzervatívny</span> → max. dlhopisy + peňažný trh, min. akcie</li>
+            <li>Ak <span class="kw-p">pridáme aktíva s negatívnou koreláciou</span> → <span class="kw-g">riziko portfólia klesá</span></li>
+            <li>Ak <span class="kw-p">ÚS klesajú</span> → dlhopisy sú atraktívnejšie → <span class="kw-g">vhodný čas kúpiť dlhopisové fondy</span></li>
+            <li>Ak <span class="kw-p">tracking error ETF je vysoký</span> → potrebná arbitráž (kúpa/predaj) na vyrovnanie</li>
+            <li>Ak <span class="kw-p">HF short selluje akcie</span> → špekuluje na <span class="kw-r">pokles ceny</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(3)">← Okruh 3</button>
+        <button class="nav-btn primary" onclick="showSection(5)">Okruh 5 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 5 -->
+    <div id="section-5" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">05</div>
+        <div class="okruh-title">Analýza ekonomických a finančných dát</div>
+        <div class="okruh-subtitle">Regresná analýza, časové rady, panelové dáta, modelovanie volatility. ARIMA, ARCH/GARCH modely.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Čo je OLS a kedy platí Gauss-Markov?</li>
+            <li>Ako diagnostikovať heteroskedasticitu, autokorelácitu, multikolinearitu?</li>
+            <li>Čo je stacionarita a problém falošnej regresie?</li>
+            <li>ARCH/GARCH modely – na čo sa používajú?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">OLS</span> = minimalizácia sumy štvorcov odchýlok; β = (X'X)⁻¹X'Y</li>
+            <li><span class="kw">Gauss-Markov (BLUE):</span> linearita, náhodný výber, E(u|X)=0, homoskedasticita, žiadna autokorelácia</li>
+            <li><span class="kw">R²</span> = ESS/TSS | hodnota 0-1 | vyšší = lepší fit (ale AdjR² penalizuje zbytočné premenné)</li>
+            <li><span class="kw">t-test:</span> |t| &gt;1.96 → p &lt;0.05 → koeficient je štatisticky významný</li>
+            <li><span class="kw">Heteroskedasticita:</span> detekcia = Breusch-Pagan test, Whiteov test; riešenie = robustné SE</li>
+            <li><span class="kw">Autokorelácia:</span> DW test (0-4; DW=2 = žiadna; DW&lt;2 = pozitívna)</li>
+            <li><span class="kw">Stacionarita:</span> konštantný priemer a rozptyl; nestacionárny = problém falošnej regresie</li>
+            <li><span class="kw">ARIMA(p,d,q):</span> p=AR rád, d=počet diferenciácií, q=MA rád</li>
+            <li><span class="kw">ARCH/GARCH:</span> modelovanie meniacej sa volatility (clustering) vo fin. dátach</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Typy dát: prierezové, časové rady, panelové, vysokofrekvenčné</li>
+            <li>Multikolinearita: VIF &gt;10 = problém; riešenie: vymazať premennú, PCA, ridge</li>
+            <li>Dummy variables: m kategórií → (m-1) dummy premenných (dummy trap!)</li>
+            <li>AIC/BIC – výber modelu; nižšie = lepšie; BIC prísnejší</li>
+            <li>Mincerova rovnica: ln(mzda) = β0 + β1·vzdelanie + β2·prax + ε</li>
+            <li>Panelové dáta: fixed effects (FE) vs. random effects (RE) modely</li>
+            <li>Falošná regresia: dve nesúvisiace nestacionárne série → R²=0.95 (zavádza!)</li>
+          </ul>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">DW &lt;2</span> → <span class="kw-r">pozitívna autokorelácia</span> → použiť HAC štandardné chyby</li>
+            <li>Ak <span class="kw-p">VIF &gt;10</span> → <span class="kw-r">multikolinearita</span> → odstrániť premennú alebo použiť PCA</li>
+            <li>Ak <span class="kw-p">nestacionárny časový rad</span> → diferenciuj → získaj stacionárny</li>
+            <li>Ak <span class="kw-p">volatilita sa zoskupuje (clustering)</span> → <span class="kw-p">GARCH model</span> je vhodný</li>
+            <li>Ak <span class="kw-p">AdjR² rastie s novou premennou</span> → premenná zlepšuje model</li>
+            <li>Ak <span class="kw-p">p-hodnota &lt;0.05</span> → koeficient je <span class="kw-g">štatisticky významný</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(4)">← Okruh 4</button>
+        <button class="nav-btn primary" onclick="showSection(6)">Okruh 6 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 6 -->
+    <div id="section-6" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">06</div>
+        <div class="okruh-title">Transmisný mechanizmus menovej politiky</div>
+        <div class="okruh-subtitle">Faktory výberu, efektívnosť nástrojov, zmeny kolaterálu, reforma stratégie menovej politiky ECB.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Aká je logika transmisného mechanizmu? (nástroje → operatívne → sprostredkujúce → cieľ)</li>
+            <li>Aké sú základné a modifikované TM?</li>
+            <li>Čo sú priame vs. nepriame nástroje MP?</li>
+            <li>Čo je nový cieľ ECB po reforme 2021?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">TM reťazec:</span> Nástroje → Operatívne krit. → Sprostredkujúce krit. → Konečný cieľ</li>
+            <li><span class="kw">3 základné TM:</span> Menový (monetárna báza→PZ→inflácia) | Úverový (ÚS→úver→HDP) | Kurzový (devízy→inflácia)</li>
+            <li><span class="kw">Inflačné cielenie ECB:</span> HICP ≈ 2% strednodobo (po reforme 2021, symetrické)</li>
+            <li><span class="kw">Nepriame nástroje:</span> OVT (operácie na voľnom trhu), devíz. intervencie, automatické operácie, PMR</li>
+            <li><span class="kw">Priame nástroje:</span> ÚS limity, povinné vklady, pravidlá likvidity (priame = platia pre každú banku)</li>
+            <li><span class="kw">PMR</span> = povinné minimálne rezervy; úročené priemernou repo sadzbou</li>
+            <li><span class="kw">Kolaterál:</span> korporátne dlhopisy, kryté dlhopisy; NIE akcie (vlastnícke právo)</li>
+            <li><span class="kw">OVT priame:</span> nákup CP → MB rastie, ÚS klesá; predaj CP → MB klesá, ÚS rastie</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Devízové intervencie: priame (konverzia meny) vs. nepriame (zmena ÚS, ústna intervencia)</li>
+            <li>Sterilizované vs. nesterilizované intervencie</li>
+            <li>Kvantitatívna rovnica: M·v = P·Y → v = HDP/PZ</li>
+            <li>Finančný akcelerátor – malá zmena ÚS = väčší prírastok HDP</li>
+            <li>APP (Asset Purchase Programme) – nákupy aktív ECB (PSPP, CBPP)</li>
+            <li>Determinanty kurzu: inflačný diferenciál, ÚS rozdiely, ekonom. ukazovatele, vládny dlh</li>
+            <li>Reforma ECB 2021: symetrický cieľ 2%; silnejšie nástroje pri nulových sadzbách</li>
+          </ul>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">CB nakúpi CP na OVT</span> → <span class="kw-g">MB rastie → ÚS klesajú → expanzia</span></li>
+            <li>Ak <span class="kw-p">CB predá CP na OVT</span> → <span class="kw-r">MB klesá → ÚS rastú → reštriktívna MP</span></li>
+            <li>Ak <span class="kw-p">CB zvýši PMR</span> → <span class="kw-r">banky majú menej zdrojov na úvery → PZ klesá</span></li>
+            <li>Ak <span class="kw-p">krajina má vyššiu infláciu ako partner</span> → <span class="kw-r">stráca konkurencieschopnosť → mena oslabuje</span></li>
+            <li>Ak <span class="kw-p">krajina zvýši ÚS</span> → <span class="kw-g">láka zahraničný kapitál → mena posilňuje</span></li>
+            <li>Ak <span class="kw-p">CB nakúpi zahraničnú menu (priama devíz. interv.)</span> → <span class="kw-g">MB rastie, domáca mena oslabuje</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(5)">← Okruh 5</button>
+        <button class="nav-btn primary" onclick="showSection(7)">Okruh 7 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 7 -->
+    <div id="section-7" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">07</div>
+        <div class="okruh-title">Sledovanie peňažnej rovnováhy – faktorová a sektorová analýza</div>
+        <div class="okruh-subtitle">Vplyv rozhodnutí na strane aktív a pasív domácností a nefinančných spoločností na bankový systém a peňažnú rovnováhu.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Čo je peňažná rovnováha a ako ju sledujeme?</li>
+            <li>Faktorová vs. sektorová analýza – rozdiel</li>
+            <li>Flow of funds – čo to je a kde sa využíva?</li>
+            <li>Aké sektory analyzujeme a ako ovplyvňujú MB?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">Peňažná rovnováha</span> = Ponuka peňazí = Dopyt po peniazoch (PP=PD); stabilita cien</li>
+            <li><span class="kw">Faktorová analýza</span> = pohľad na ekonomiku ako celok; peňažné príjmy vs. výdavky pri rozdeľovaní HDP</li>
+            <li><span class="kw">Sektorová analýza</span> = hospodárenie jednotlivých sektorov NH z menových hľadísk</li>
+            <li><span class="kw">Sektory:</span> Obyvateľstvo, Podniky, Štát, Zahraničie, Banky</li>
+            <li><span class="kw">Peňažné príjmy:</span> prvotné (Pp) / redistribučné (Pr) / doplnkové = úvery (Pd)</li>
+            <li><span class="kw">Peňažné výdavky:</span> na tovar (Vt) / redistribučné (Vr) / úspory</li>
+            <li><span class="kw">Podmienka:</span> Vyrovnaný štátny rozpočet; úvery ≤ úspory (inak bublina)</li>
+            <li><span class="kw">Flow of Funds</span> = americká metóda; investičný a finančný účet; typická pre FRS</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Holtroppova metóda = emisie peňazí vo vzťahu k úsporám</li>
+            <li>Analýza likvidity = bankové pohľadávky a záväzky zo súhrnnej bilancie bánk</li>
+            <li>Investičný účet: + = prebytok zdrojov; – = nedostatok zdrojov</li>
+            <li>Databáza FoF aktualizovaná štvrťročne – nízka frekvencia = nevýhoda</li>
+            <li>Konsolidovaná bilancia = upravená o vzájomné zúčtovanie medzi inštitúciami</li>
+            <li>Spontánne vs. vynútené úspory; nárast úspor pri stagnácii spotreby = vynútené</li>
+          </ul>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">domácnosti zvýšia úspory</span> → bankový sektor má viac zdrojov → <span class="kw-g">môže poskytovať viac úverov</span></li>
+            <li>Ak <span class="kw-p">objem úverov &gt; objem úspor</span> → <span class="kw-r">vzniká bublina, hrozba nestability</span></li>
+            <li>Ak <span class="kw-p">sektor je v mínuse (investičný účet –)</span> → sektor má <span class="kw-r">nedostatok zdrojov → berie úver</span></li>
+            <li>Ak <span class="kw-p">domácnosti predávajú CP</span> → <span class="kw-r">znižujú aktíva</span> namiesto zvyšovania pasív</li>
+            <li>Ak <span class="kw-p">štát má deficit</span> → vydáva ŠD, zvyšuje záväzky, <span class="kw-r">rastie dlh krajiny</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(6)">← Okruh 6</button>
+        <button class="nav-btn primary" onclick="showSection(8)">Okruh 8 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 8 -->
+    <div id="section-8" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">08</div>
+        <div class="okruh-title">Analýza peňažnej zásoby – monetárna báza</div>
+        <div class="okruh-subtitle">Faktory ovplyvňujúce MB a PZ. Multiplikačný proces. Zdroje a použitie MB. Vplyv na likviditu bankového sektora.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Čo tvorí monetárna báza a ako CB ovplyvňuje MB?</li>
+            <li>Rozdiel medzi MB rastie a PZ rastie?</li>
+            <li>Kedy transakcia zvyšuje MB?</li>
+            <li>Čo sú prebytočné vs. dobrovoľné rezervy?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">MB</span> = Obeživo + PMR + Prebytočné rezervy + Sterilizačné jed. operácie</li>
+            <li><span class="kw">PZ (M3)</span> ⊃ MB; M1 ⊂ M2 ⊂ M3</li>
+            <li><span class="kw">M1</span> = obeživo + denné vklady | <span class="kw">M2</span> = M1 + term. vklady do 2r | <span class="kw">M3</span> = M2 + repo + dlhové CP&lt;2r + PF PM</li>
+            <li><span class="kw">CB zvyšuje MB ak:</span> nakúpi CP od KB v domácej mene / poskytne úver KB / nakúpi devízy</li>
+            <li><span class="kw">Podmienky rastu MB:</span> (1) transakcia s KB, (2) v domácej mene</li>
+            <li><span class="kw">Peňažný multiplikátor</span> = PZ / MB (musí byť stabilný v čase)</li>
+            <li><span class="kw">Prebytočné rezervy</span> = vznikajú automaticky (access) | <span class="kw">Dobrovoľné rezervy</span> = vytvorené zámerné (voluntary)</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>5 metód analýzy PZ: zjedn. bilancia CB, rozšírená bilancia, komplexná, konsolidovaná bilanc. ban. sekt., efekty nástrojov</li>
+            <li>CB nakúpi CP od nebankového subjektu → cez KB zvýši rezervy → MB rastie</li>
+            <li>DEO výraz = neočakávaný úbytok vkladov (napr. vojna, panika)</li>
+            <li>Keď prebytok rezerv rastie → rezervy sú v CB → M1 klesá (peniaze nevyužívané)</li>
+            <li>Refinančné úvery → M1 rastie</li>
+            <li>Rýchlosť obehu peňazí: v = P·Y/M (HDP/PZ)</li>
+          </ul>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">CB nakúpi ŠD od KB</span> → <span class="kw-g">KB dostane peniaze na účet rezerv → MB rastie</span></li>
+            <li>Ak <span class="kw-p">CB predá CP domácim bankám</span> → <span class="kw-r">MB klesá (banky platia CB)</span></li>
+            <li>Ak <span class="kw-p">KB splatí úver CB</span> → <span class="kw-r">rezervy klesajú → MB klesá</span></li>
+            <li>Ak <span class="kw-p">devízové rezervy rastú</span> → zahraničné aktíva CB rastú → <span class="kw-g">MB rastie</span></li>
+            <li>Ak <span class="kw-p">PMR sa zvýši</span> → banky musia držať viac v CB → <span class="kw-r">menej voľných zdrojov → PZ klesá</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(7)">← Okruh 7</button>
+        <button class="nav-btn primary" onclick="showSection(9)">Okruh 9 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 9 -->
+    <div id="section-9" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">09</div>
+        <div class="okruh-title">Platobná bilancia, MIP, Menové kurzy, MMF</div>
+        <div class="okruh-subtitle">Štruktúra PB, vyrovnávací proces, medzinárodná investičná pozícia, parita kúpnej sily, úloha MMF.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Čo je platobná bilancia a z čoho sa skladá?</li>
+            <li>Čo je aktívne vs. pasívne saldo PB?</li>
+            <li>Čo je Trilemma v medzinárodných financiách?</li>
+            <li>Aká je úloha MMF pri problémoch s PB?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">PB = účtovný výkaz</span> všetkých ekon. transakcií medzi rezidentmi a nerezidentmi za rok/kvartál</li>
+            <li><span class="kw">Časti PB:</span> Bežný účet (tovary, služby, primárne a sekundárne výnosy) + Kapitálový účet + Finančný účet + Vyrovnávacie účty</li>
+            <li><span class="kw">Účtovné princípy PB:</span> podvojnosť, PB vždy vyrovnaná (účtovne), akruálny princíp</li>
+            <li><span class="kw">Kreditné položky (+)</span> = kreujú dopyt po domácej mene (export, prílev kapitálu)</li>
+            <li><span class="kw">Debetné položky (–)</span> = kreujú dopyt po cudzej mene (import, odlev kapitálu)</li>
+            <li><span class="kw">Aktívne saldo BÚ</span> = veriteľská pozícia krajiny; <span class="kw">Pasívne saldo BÚ</span> = dlžnícka pozícia</li>
+            <li><span class="kw">MIP</span> = stavová bilancia; aktíva krajiny v zahraničí vs. záväzky voči zahraničiu</li>
+            <li><span class="kw">Trilemma:</span> Fixný kurz + Voľný pohyb kap. + Nezávislá MP → NELZE splniť všetko naraz</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Vzorce: BÚ = EXTS – IMTS + PV + SV; Základná bilancia = BÚ + Kap.účet + DK</li>
+            <li>Hrubá zahraničná zadlženosť: zahraničný dlh/HDP &gt;40-60% = negatívny vplyv na rast</li>
+            <li>Najväčší veriteľ sveta: Japonsko; najväčší dlžník EÚ: UK; v EÚ veriteľ: Nemecko</li>
+            <li>SR: dlhodobo negatívna bilancia BÚ → rastie zahraničný dlh</li>
+            <li>Parita kúpnej sily (PPP) – porovnanie reálneho kúpneho efektu meny</li>
+            <li>MMF – poskytuje pôžičky krajinám s problémami PB, monitoruje globálnu ekon. stabilitu</li>
+          </ul>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">krajina viac exportuje než importuje</span> → <span class="kw-g">aktívne saldo BÚ → mena posilňuje</span></li>
+            <li>Ak <span class="kw-p">krajina má vysoký vládny dlh</span> → <span class="kw-r">nižší rating → mena oslabuje</span></li>
+            <li>Ak <span class="kw-p">pasívne saldo BÚ dlhodobo</span> → <span class="kw-r">rastúca zadlženosť voči zahraničiu</span></li>
+            <li>Ak <span class="kw-p">devízové rezervy CB klesajú</span> → <span class="kw-r">krajina platí deficit PB z rezerv</span></li>
+            <li>Ak <span class="kw-p">vysoká inflácia vs. partner</span> → <span class="kw-r">mena oslabuje (inflačný diferenciál)</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(8)">← Okruh 8</button>
+        <button class="nav-btn primary" onclick="showSection(10)">Okruh 10 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 10 -->
+    <div id="section-10" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">10</div>
+        <div class="okruh-title">ALM – Riadenie aktív a pasív</div>
+        <div class="okruh-subtitle">Ciele ALM, riziká (likvidity, úrokové, menové), nástroje, ALCO, Basel III/IV, LCR, NSFR.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Čo je ALM a aké sú jeho 4 ciele?</li>
+            <li>Čo je LCR a NSFR – vzorec, minimum?</li>
+            <li>Čo sú HQLA aktíva?</li>
+            <li>Čo je ALCO a čo rozhoduje?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">4 ciele ALM:</span> ochrana NII | riadenie likvidity | riadenie menovej pozície | optimalizácia ROAE</li>
+            <li><span class="kw">LCR</span> = HQLA / Čistý odliv za 30 dní ≥ 100% (SR priemer: ~160%)</li>
+            <li><span class="kw">NSFR</span> = ASF / RSF ≥ 100% (dlhodobá stabilita financovania)</li>
+            <li><span class="kw">HQLA Level 1:</span> hotovosť, rezervy v CB, štátne dlhopisy (AAA) – 0% haircut</li>
+            <li><span class="kw">ALCO</span> = výbor (CFO, CRO, treasury, finance); schvaľuje stratégiu, FTP, emisie, limity</li>
+            <li><span class="kw">Kapitálové požiadavky Basel III:</span> CET1 ≥ 4.5% | Tier1 ≥ 6% | Total ≥ 8% (RWA)</li>
+            <li><span class="kw">Vankúše:</span> CCB 2.5% | CCyB 0-2.5% | O-SII 0.5-2% | G-SIB 1-3.5%</li>
+            <li><span class="kw">FTP</span> = vnútorné preceňovanie zdrojov; treasury preberá trhové riziká od obchodných línií</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Úrokové riziko: gap risk, basis risk, opčné riziko, yield curve risk</li>
+            <li>IRS swap – konvertuje fixné na variabilné platby (alebo opačne) → hedging NII</li>
+            <li>SVB 2023: krach kvôli ALM nesúladu (dlhé dlhopisy + krátkodobé vklady + rast ÚS)</li>
+            <li>IRRBB = úrokové riziko v bankovej knihe; scenár ±200bps = štandardný stres test</li>
+            <li>EWI = Early Warning Indicators; Contingency Committee = krízové riadenie</li>
+            <li>MREL = minimálna požiadavka na vlastné zdroje + oprávnené záväzky (resolution)</li>
+            <li>Tatra banka: prvý zelený dlhopis v CEE – 300mil EUR, 7 rokov, ESG projekt</li>
+          </ul>
+        </div>
+        <div class="card card-case">
+          <div class="card-header"><div class="card-icon icon-case">📚</div><span class="card-label label-case">Prípadová štúdia – Silicon Valley Bank 2023</span></div>
+          <div class="case-study">
+            <h4>📌 Zlyhanie ALM – SVB 2023</h4>
+            <div class="case-task"><strong>Zadanie:</strong> SVB investovala depozitá do dlhodobých štátnych dlhopisov. FED zdvihol ÚS. Čo sa stalo a prečo to bolo zlé ALM?</div>
+            <div class="case-solution">
+              → <strong>Problém:</strong> Banka mala <em>dlhé aktíva (10+ ročné dlhopisy)</em> financované <em>krátkodobými variabilnými vkladmi</em>.
+              → Keď FED zvýšil ÚS o 400+bps, <strong>hodnota dlhopisov padla</strong> (inverzný vzťah cena/ÚS).
+              → Klienti začali vyberať vklady (bank run), SVB musela predávať dlhopisy so stratou.
+              → <strong>Príčina:</strong> Chýbalo IRS zaistenie fixného úrokového rizika; zlý monitoring LCR pri stresovom scenári.
+              → <strong>Záver:</strong> Správne ALM by zaistilo úrokové riziko pomocou IRS swapu a udržiavalo viac Level 1 HQLA.
+            </div>
+          </div>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">trhové ÚS rastú o 200bps</span> → NII banky so <span class="kw-r">fixnými aktívami KLESÁ</span></li>
+            <li>Ak <span class="kw-p">LCR &lt;100%</span> → banka nie je schopná prežiť 30-dňový stres → <span class="kw-r">regulačný problém</span></li>
+            <li>Ak <span class="kw-p">banka emituje dlhopisy</span> → <span class="kw-g">predlžuje splatnosť pasív → NSFR sa zlepšuje</span></li>
+            <li>Ak <span class="kw-p">banka uzatvorí IRS (platí fixné, dostáva variabilné)</span> → <span class="kw-g">chráni NII pri raste ÚS</span></li>
+            <li>Ak <span class="kw-p">CCyB sa zvýši</span> → banky musia držať viac kapitálu → <span class="kw-r">menej úverovania → spomalenie ekonomiky</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(9)">← Okruh 9</button>
+        <button class="nav-btn primary" onclick="showSection(11)">Okruh 11 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 11 -->
+    <div id="section-11" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">11</div>
+        <div class="okruh-title">Projektové financovanie</div>
+        <div class="okruh-subtitle">Realitné, energetické a PPP projekty. EU fondy. Vlastné a cudzie zdroje. Bankové úvery.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Čo je projektové financovanie a čím sa líši od bežného úveru?</li>
+            <li>Čo je SPV/SPC?</li>
+            <li>Aké sú typy projektov (realitné, energetické, PPP)?</li>
+            <li>Čo je LTV, DSCR, NOI?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">Projektové financovanie</span> = splatenie z CF projektu (nie zo sponzora); long-term, šité na mieru</li>
+            <li><span class="kw">SPV/SPC</span> = špeciálna účelová spoločnosť; každý projekt má vlastnú SPV</li>
+            <li><span class="kw">3 piliere PF:</span> poznať business model | poznať sponzora | štruktúra financovania</li>
+            <li><span class="kw">LTV</span> = pomer úveru k hodnote nehnuteľnosti; max. 65-70%; DSCR ≥ 1.20</li>
+            <li><span class="kw">DSCR</span> = NOI / dlhová služba; min. 1.20-1.25</li>
+            <li><span class="kw">NOI</span> = Hrubé nájomné – Neobsadenosť – OPEX</li>
+            <li><span class="kw">PPP:</span> riziko dopytu (platí podľa využívania) vs. riziko dostupnosti (pevné platby od štátu)</li>
+            <li><span class="kw">Hierarchia dlhu:</span> Senior debt → Mezzanine → Junior loan → Equity</li>
+            <li><span class="kw">PPA</span> = Power Purchase Agreement; kľúčový kontrakt pre energetické projekty (fixná cena)</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>EPC kontrakt = Engineering, Procurement, Construction (penale za oneskorenie)</li>
+            <li>O&M kontrakt = prevádzka a údržba za fixný poplatok</li>
+            <li>NFP predfinancovanie = banka prefinancuje dotáciu; banka vráti úver z NFP refundácie</li>
+            <li>InvestEU / EIB – európske zdroje pre strategické projekty</li>
+            <li>CCGT = Combined Cycle Gas Turbine; OZE = FVE, MVE, větrná farma</li>
+            <li>SK príklady PPP: R1 diaľnica (Vinci) = dostupnostný model; D4/R7 obchvat BA; Skytoll</li>
+            <li>Developer vs. Investor: developer stavia a predáva; investor kupuje a prenajíma</li>
+          </ul>
+        </div>
+        <div class="card card-case">
+          <div class="card-header"><div class="card-icon icon-case">📚</div><span class="card-label label-case">Prípadová štúdia – Bytový developer Bratislava</span></div>
+          <div class="case-study">
+            <h4>📌 Modelový príklad projektového financovania</h4>
+            <div class="case-task"><strong>Zadanie:</strong> Developer plánuje 100-bytový projekt v Bratislave. Náklady výstavby 15 mil. EUR. Predajné ceny 3 500 EUR/m² × 6 000 m². Banka: max. LTV 65%. Koľko musí dať developer vlastných zdrojov? Aká bude návratnosť?</div>
+            <div class="case-solution">
+              <strong>Riešenie:</strong>
+              → Bankový úver = 15 mil. × 65% = <strong>9,75 mil. EUR</strong>
+              → Vlastné zdroje developera = 15 mil. – 9,75 mil. = <strong>5,25 mil. EUR</strong>
+              → Príjmy z predaja = 3 500 × 6 000 = <strong>21 mil. EUR</strong>
+              → Po splatení úveru (9,75) zostane developerovi = 21 – 9,75 = <strong>11,25 mil. EUR</strong>
+              → Zisk = 11,25 – 5,25 = <strong>6 mil. EUR</strong> = ~<strong>115% návratnosť vlastného kapitálu</strong>
+              → Podmienka čerpania úveru: predpredaj aspoň 60% bytov!
+            </div>
+          </div>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">DSCR &lt;1.0</span> → projekt <span class="kw-r">negeneruje dosť CF na splatenie úveru → banka nezafinancuje</span></li>
+            <li>Ak <span class="kw-p">neobsadenosť nad Break-Even Point</span> → <span class="kw-r">projekt nedokáže splácať dlh</span></li>
+            <li>Ak <span class="kw-p">projekt používa riziko dostupnosti (PPP)</span> → <span class="kw-g">predvídateľný CF od štátu → banky ochotne financujú</span></li>
+            <li>Ak <span class="kw-p">EU fondy kryjú 70% nákladov</span> → investor vkladá len 30% → <span class="kw-g">vyššia návratnosť vlastného kapitálu</span></li>
+            <li>Ak <span class="kw-p">PPA je podpísaná na 15+ rokov</span> → <span class="kw-g">predvídateľný CF → nižší úver, marža</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(10)">← Okruh 10</button>
+        <button class="nav-btn primary" onclick="showSection(12)">Okruh 12 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 12 -->
+    <div id="section-12" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">12</div>
+        <div class="okruh-title">Poistný trh – cyklický vývoj & asymetria informácií</div>
+        <div class="okruh-subtitle">Cykly na poistnom trhu, mäkké vs. tvrdé trhy, asymetria informácií, regulácia poistného trhu.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Čo je cyklus na poistnom trhu?</li>
+            <li>Rozdiel: mäkká fáza vs. tvrdá fáza</li>
+            <li>Čo je asymetria informácií a kde sa prejavuje?</li>
+            <li>Aké sú základné ukazovatele poistného trhu?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">Cyklus PT</span> = pravidelný rast alebo pokles poistného, ziskovosti alebo dostupnosti krytia</li>
+            <li><span class="kw">Mäkká fáza:</span> ľahko dostupné krytie, silná konkurencia, nízke poistné, inovácie</li>
+            <li><span class="kw">Tvrdá fáza:</span> vyššie poistné, migrácia poisťovateľov, zmena podmienok, znížená kapacita</li>
+            <li><span class="kw">Kolobeh:</span> zisk → prísun kapitálu → konkurencia → pokles marže (mäkký) → odlev kapitálu → rast sadzieb (tvrdý)</li>
+            <li><span class="kw">Asymetria info:</span> klient vie viac o svojom riziku ako poisťovňa → nerovnováha info</li>
+            <li><span class="kw">2 formy asymetrie:</span> Skryté vedomosti (adverse selection) / Skryté činy (moral hazard)</li>
+            <li><span class="kw">Ukazovatele PT:</span> Predpísané poistné | Penetrácia (PP/HDP) | Hustota (PP/obyvateľ)</li>
+            <li>Cyklickosť je výraznejšia v <span class="kw">neživotnom poistení</span> (ŽP má dlhodobé zmluvy)</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Príčiny cyklickosti: katastrofické udalosti, zmeny ÚS, regulácia, masové správanie poisťovateľov</li>
+            <li>Hrozby mäkkej fázy: uvoľnenie upisovacích štandardov, zlá motivácia underwriterov</li>
+            <li>Príležitosť tvrdej fázy: trhové čistenie, nastavenie čiastkovej rovnováhy</li>
+            <li>Výhoda na strane dopytu: klient pozná vlastné riziko (subjektívny prístup)</li>
+            <li>Výhoda na strane ponuky: poisťovňa má štatistiku a kalkulačné modely (objektívny prístup)</li>
+            <li>Výhoda na strane sprostredkovateľa: pozná podmienky krytia + provízny systém</li>
+            <li>Ukazovateľ retencie = čisté PP / hrubé PP (meria podiel ponechaného rizika)</li>
+          </ul>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">nastane katastrofická udalosť</span> → odlev kapitálu poisťovní → <span class="kw-r">prechod do tvrdého trhu</span></li>
+            <li>Ak <span class="kw-p">trh je ziskový (mäkký)</span> → nový kapitál vstupuje → <span class="kw-r">konkurencia → pokles poistného</span></li>
+            <li>Ak <span class="kw-p">rastú úrokové sadzby</span> → <span class="kw-g">investičné výnosy poisťovní rastú → môžu znížiť poistné</span></li>
+            <li>Ak <span class="kw-p">klesajú ÚS</span> → pokles invest. výnosov → <span class="kw-r">tlak na zvýšenie poistného</span></li>
+            <li>Ak <span class="kw-p">asymetria info rastie</span> → <span class="kw-r">trhové zlyhanie → potreba regulácie/dohľadu</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(11)">← Okruh 11</button>
+        <button class="nav-btn primary" onclick="showSection(13)">Okruh 13 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 13 -->
+    <div id="section-13" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">13</div>
+        <div class="okruh-title">Morálny hazard, nepriaznivý výber, riešenie asymetrie</div>
+        <div class="okruh-subtitle">Problémy asymetrie info, informačné výhody na strane dopytu/ponuky, medzinárodná komparácia poistných trhov.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Čo je morálny hazard a kedy nastáva?</li>
+            <li>Čo je nepriaznivý výber a prečo ničí trh?</li>
+            <li>Ako sa riešia tieto problémy v praxi?</li>
+            <li>Čo sú základné ukazovatele poistného trhu?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">Morálny hazard</span> = zmena správania PO uzavretí zmluvy (klesá motivácia na prevenciu)</li>
+            <li><span class="kw">Ex ante MH:</span> zvyšuje pravdepodobnosť škody pred jej vznikom</li>
+            <li><span class="kw">Ex post MH:</span> zvyšuje výšku škody po vzniku (napr. drahá oprava)</li>
+            <li><span class="kw">Riešenie MH:</span> spoluúčasť (odpočítateľná položka), bonusy za beznehodovosť, monitoring</li>
+            <li><span class="kw">Nepriaznivý výber (adverse selection)</span> = PRED uzavretím; vysokorizikoví sa maskujú ako priemerní</li>
+            <li><span class="kw">Dôsledok NV:</span> poisťovňa nastaví priemerné poistné → nízko rizikový odíde → koncentrácia rizika → poisťovňa skrachuje</li>
+            <li><span class="kw">Riešenie NV:</span> diferenciácia kontraktov, zdravotné prehliadky, analýza škodového priebehu</li>
+            <li><span class="kw">Penetrácia</span> = PP/HDP; <span class="kw">Hustota</span> = PP/obyv.; <span class="kw">Predpísané poistné</span> = PP za obdobie</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Vytláčací efekt = nízko rizikoví klienti opúšťajú trh kvôli vysokému poistnému → ešte väčšia koncentrácia rizika</li>
+            <li>Výhoda poisťovne: štatistická databáza, kalkulačné modely, aktuári</li>
+            <li>Výhoda sprostredkovateľa: poznáva krytie aj provízny systém → stret záujmov!</li>
+            <li>Nepriaznivý výber → alokačný problém → vládne intervencie (povinné poistenie, štátna regulácia)</li>
+            <li>Modul: klient kupuje bicyklové poistenie → poisťovňa nastaví priemerné PP → ľudia z bezpečných oblastí nebudú kupovať → portfólio plné rizikových → poisťovňa skrachuje</li>
+          </ul>
+        </div>
+        <div class="card card-case">
+          <div class="card-header"><div class="card-icon icon-case">📚</div><span class="card-label label-case">Prípadová štúdia – Poistenie auta (Morálny hazard)</span></div>
+          <div class="case-study">
+            <h4>📌 Morálny hazard v praxi – Auto Casco</h4>
+            <div class="case-task"><strong>Zadanie:</strong> Popíšte, ako poistenie auta vyvoláva morálny hazard a akými mechanizmami sa poisťovne bránia.</div>
+            <div class="case-solution">
+              → <strong>Problém:</strong> Poistený vie, že škoda bude uhradená → necíti sa povinný byť opatrný → parkuje kdekoľvek, nezamyká auto → <strong>pravdepodobnosť škody rastie (ex ante MH)</strong>.
+              → <strong>Riešenia:</strong> (1) <em>Odpočítateľné položky/spoluúčasť</em> – prvých napr. 500€ hradí klient sám → motivácia k opatrnosti; (2) <em>Bonus-malus systém</em> – žiadna škoda → nižšie poistné; (3) <em>Telematika</em> – monitoring jazdy, rýchlosti → individualizácia poistného.
+            </div>
+          </div>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">poistný je uzavretý</span> → <span class="kw-r">MH nastáva PO uzavretí (klesá opatrnosť)</span></li>
+            <li>Ak <span class="kw-p">poisťovňa nastaví priemerné poistné</span> → <span class="kw-r">nízko rizikoví odídu → adverse selection</span></li>
+            <li>Ak <span class="kw-p">spoluúčasť je vyššia</span> → <span class="kw-g">klient je opatrnejší → MH klesá</span></li>
+            <li>Ak <span class="kw-p">poisťovňa zavedenie diferenciáciu poistného</span> → <span class="kw-g">nepriaznivý výber sa znižuje</span></li>
+            <li>Ak <span class="kw-p">asymetria info je veľká</span> → <span class="kw-r">trhové zlyhanie → poisťovňa skrachuje bez správnej cenotvorby</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(12)">← Okruh 12</button>
+        <button class="nav-btn primary" onclick="showSection(14)">Okruh 14 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 14 -->
+    <div id="section-14" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">14</div>
+        <div class="okruh-title">Zaistenie – úlohy, zmluvy, konštrukcie</div>
+        <div class="okruh-subtitle">Praktický význam zaistenia. Proporcionálne vs. neproporcionálne. Fakultatívne vs. obligatórne zmluvy.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Čo je zaistenie a aký je jeho praktický význam?</li>
+            <li>Proporcionálne vs. neproporcionálne zaistenie</li>
+            <li>Fakultatívne vs. obligatórne zaistné zmluvy</li>
+            <li>Ako sa líši POI zmluva od ZAI zmluvy?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">Zaistenie</span> = poistenie poisťovateľa; cedent (POI) → cesionár (ZAI)</li>
+            <li><span class="kw">Úlohy ZAI:</span> rozdelenie rizika, zvýšenie kapacity, homogenizácia kmeňa, stabilizácia HV, posilnenie solventnosti</li>
+            <li><span class="kw">Proporcionálne ZAI:</span> poistné sumy, škody a poistné sa delia V ROVNAKOM POMERE (pro rata)</li>
+            <li><span class="kw">Kvótové ZAI:</span> fixný % pomer pre každú zmluvu (napr. 40:60); novozaložené POI, nové produkty</li>
+            <li><span class="kw">Excedentné ZAI:</span> cedent si ponechá max. vlastného záväzku (linie); zvyšok ceduje ZAI</li>
+            <li><span class="kw">Neproporcionálne ZAI:</span> ZAI platí len ak škoda prekročí prioritu (priority); líniové/škodové</li>
+            <li><span class="kw">XL (Excess of Loss):</span> ZAI kryje škody nad prioritou do limitu; CAT XL = ochrana pri katastrofe</li>
+            <li><span class="kw">Fakultatívne ZAI:</span> na konkrétne individuálne riziko; POI nemá povinnosť cedovať, ZAI nemá povinnosť prijať</li>
+            <li><span class="kw">Obligatórne ZAI:</span> automatická zmluva; POI musí cedovať, ZAI musí prijať (pre celý kmeň)</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>PML = Probable Maximum Loss; EML = Estimated Maximum Loss (parametry cedovania)</li>
+            <li>Spoločné znaky POI a ZAI: prenos rizika, podmienená návratnosť, zásada dobrej viery</li>
+            <li>Rozdielne znaky: typ zmlúv (štandar. vs. individ.), teritoriálny rozsah, časový posun v CF</li>
+            <li>ZAI zmluvy sa uzatvárajú zvyčajne na 1 rok (na rozdiel od ŽP zmluvy na dobu neurčitú)</li>
+            <li>Klimatické zmeny → rastie počet katastrof → rastie dopyt po CAT XL zaistení</li>
+            <li>Solvency II → kapitálové požiadavky pre poisťovne → stimul na zaistenie pre zníženie capital requirementov</li>
+          </ul>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">POI vstupuje na nový trh</span> → <span class="kw-g">použije kvótové zaistenie (kvóta 60-40%)</span></li>
+            <li>Ak <span class="kw-p">POI má veľkú individuálnu poistnú sumu</span> → <span class="kw-g">použije excedentné ZAI alebo fakultatívne</span></li>
+            <li>Ak <span class="kw-p">katastrofická udalosť</span> → <span class="kw-g">CAT XL zaistenie kryje škody nad prioritou</span></li>
+            <li>Ak <span class="kw-p">POI má vysokú stratu</span> → <span class="kw-r">ZAI musí vyplatiť plnenie → obaja strácajú</span></li>
+            <li>Ak <span class="kw-p">POI chce znížiť Solvency II kapitál</span> → <span class="kw-g">zaistenie znižuje rizikovú expozíciu → nižší SCR</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(13)">← Okruh 13</button>
+        <button class="nav-btn primary" onclick="showSection(15)">Okruh 15 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 15 -->
+    <div id="section-15" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">15</div>
+        <div class="okruh-title">Globálny zaistný trh & Alternatívne metódy zaistenia</div>
+        <div class="okruh-subtitle">Subjekty zaistného trhu, ich úlohy. Dôvody a formy ART (Alternative Risk Transfer). Cat bonds, sekuritizácia.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Kto sú subjekty globálneho zaistného trhu?</li>
+            <li>Čo sú alternatívne metódy zaistenia (ART)?</li>
+            <li>Čo sú katastrofické dlhopisy (Cat bonds)?</li>
+            <li>Kaptívne poisťovne, Pool, Fronting – čo sú?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">Subjekty ZT:</span> Profesionálni ZAI (Munich Re, Swiss Re, Lloyd's) | POI realizujúce aktívne ZAI | Zaisťovací makléri</li>
+            <li><span class="kw">Lloyd's</span> = trh POI/ZAI v Londýne od 1769; najmä námorné a špeciálne riziká</li>
+            <li><span class="kw">ART = Alternative Risk Transfer</span> = alternatívny prenos rizika pomocou nástrojov kapitálového trhu</li>
+            <li><span class="kw">Príčiny ART:</span> nedostatočná kapacita ZT | príliš vysoká cena zaistenia (hurikán Andrew → 5x rast sadzieb)</li>
+            <li><span class="kw">Cat bonds</span> = katastrofické dlhopisy; vysoko výnosné; pri katastrofe = strata istiny/kupónu</li>
+            <li><span class="kw">Sekuritizácia</span> = prenos poistných rizík cez cenné papiere (Cat bonds, Life bonds)</li>
+            <li><span class="kw">Kaptívna POI</span> = POI vo vlastníctve materskej spoločnosti; na krytie vlastných rizík</li>
+            <li><span class="kw">Pool</span> = dobrovoľné združenie POI na spoločné krytie (jadrové, teroristické riziká)</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Fronting = 100% cedovanie rizika ZAI (POI je len sprostredkovateľ, nemá licenciu ZAI)</li>
+            <li>Maklér za proporcionálne ZAI: 1-3%; za neproporcionálne: až 15%</li>
+            <li>MMP = Multi-line Multi-year Products; multi-trigger programy</li>
+            <li>Finitné zaistenie = kombinácia poistno-tech. a finančných cieľov</li>
+            <li>Kontingentný kapitál = zaisťovateľ navyšuje kapitál POI pri veľkej škodovej udalosti</li>
+            <li>Cat bonds trh vznikol po hurikáne Andrew (začiatok 90. rokov); USA a UK = lídri ART</li>
+            <li>Weather derivatives = deriváty na počasie (od 1997, USA); CLO, zaistenie teplôt</li>
+          </ul>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">klasický ZT nemá dosť kapacity</span> → <span class="kw-g">POI použije Cat bonds / sekuritizáciu</span></li>
+            <li>Ak <span class="kw-p">zaistné sadzby sú príliš vysoké</span> → <span class="kw-g">POI sa obracia na ART (lacnejšia alternatíva)</span></li>
+            <li>Ak <span class="kw-p">nastane hurikán Andrew</span> → <span class="kw-r">majitelia Cat bonds môžu stratiť istinu</span></li>
+            <li>Ak <span class="kw-p">materská firma zakladá kaptívu</span> → <span class="kw-g">daňová optimalizácia + priamy prístup k ZT</span></li>
+            <li>Ak <span class="kw-p">POI nemá licenciu v krajine</span> → <span class="kw-g">použije fronting (iná POI uzavrie zmluvu, ceduje 100%)</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(14)">← Okruh 14</button>
+        <button class="nav-btn primary" onclick="showSection(16)">Okruh 16 →</button>
+      </div>
+    </div>
+
+    <!-- OKRUH 16 -->
+    <div id="section-16" class="section">
+      <div class="okruh-header">
+        <div class="okruh-num-big">16</div>
+        <div class="okruh-title">Manažment rizika vo finančných inštitúciách</div>
+        <div class="okruh-subtitle">Teoretické východiská, fázy procesu MR, špecifiká v bankách vs. poisťovniach, dosahy regulácie (Basel III, Solvency II).</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card card-task">
+          <div class="card-header"><div class="card-icon icon-task">📋</div><span class="card-label label-task">Zadanie</span></div>
+          <ul>
+            <li>Aký je proces manažmentu rizika v banke vs. poisťovni?</li>
+            <li>Čo sú špecifické riziká pre banky a čo pre poisťovne?</li>
+            <li>Aký vplyv má regulácia na MR?</li>
+            <li>Čo je Basel III vs. Solvency II?</li>
+          </ul>
+        </div>
+        <div class="card card-must">
+          <div class="card-header"><div class="card-icon icon-must">🔴</div><span class="card-label label-must">MUSÍŠ vedieť</span></div>
+          <ul>
+            <li><span class="kw">MR</span> = súhrn činností na rozpoznanie a minimalizovanie strát; 3 motivácie: vnútorná, vonkajšia, komerčná</li>
+            <li><span class="kw">Fázy MR v banke:</span> Identifikácia → Meranie → Nastavenie rizikového apetítu → Monitorovanie → Reporting</li>
+            <li><span class="kw">Fázy MR v poisťovni:</span> Identifikácia → Ohodnotenie → Monitorovanie → <span class="kw">Ovládanie rizík</span></li>
+            <li><span class="kw">Ovládanie rizík v POI:</span> Vyhnúť sa | Zmierniť | Prenos rizika (ZAI) | Akceptácia</li>
+            <li><span class="kw">Spec. riziká BANKY:</span> kreditné, trhové (ÚS, kurzy, akcie), likviditné</li>
+            <li><span class="kw">Spec. riziká POISŤOVNE:</span> poistné riziko, rezervné, katastrofické udalosti, investičné, solventnosti, regulačné</li>
+            <li><span class="kw">Regulácia BANK:</span> Basel III/IV | EBA, NBS, ECB | CRD/CRR; <span class="kw">POISŤOVNE:</span> Solvency II | EIOPA | NBS</li>
+            <li><span class="kw">3 línie obrany:</span> 1. Obchod | 2. Risk manažment (POI: underwriting) | 3. Audit</li>
+          </ul>
+        </div>
+        <div class="card card-should">
+          <div class="card-header"><div class="card-icon icon-should">🟢</div><span class="card-label label-should">Výhodné vedieť</span></div>
+          <ul>
+            <li>Metódy identifikácie rizík v POI: Bow-Tie analýza, SWOT, brainstorming, CSA, škodová databáza</li>
+            <li>Metódy identifikácie v banke: Risk mapa, Risk scany, NPRP (nové produkty)</li>
+            <li>VaR (Value at Risk) = kvantitatívna metóda merania rizika; stochastické simulácie</li>
+            <li>Matica rizík = kvalitatívna metóda; nedostatok: subjektivita, nemožnosť celkovej expozície</li>
+            <li>Rizikový apetít = miera rizika, ktorú banka/POI je ochotná AKCEPTOVAŤ pri plnení stratégie</li>
+            <li>Regulácia zabezpečuje: ochranu klientov (hlavne banky) + investorov (hlavne POI) + stability fin. systému</li>
+            <li>G20, FSB, BCBS = globálna úroveň; ESAs (EBA, ESMA, EIOPA) = európska; NBS = národná</li>
+          </ul>
+        </div>
+        <div class="card card-case">
+          <div class="card-header"><div class="card-icon icon-case">📚</div><span class="card-label label-case">Prípadová štúdia – Aplikácia procesu MR</span></div>
+          <div class="case-study">
+            <h4>📌 Praktická aplikácia fáz manažmentu rizika</h4>
+            <div class="case-task"><strong>Zadanie:</strong> Banka zavádza nový hypotekárny produkt s fixnou sadzbou na 20 rokov. Popíšte, ako prebehne celý proces manažmentu rizika.</div>
+            <div class="case-solution">
+              <strong>Fáza 1 – Identifikácia:</strong> Banka identifikuje: (1) úrokové riziko (fixná sadzba vs. variabilné zdroje); (2) kreditné riziko (nesplatenie hypoték); (3) opčné riziko (predčasné splatenie).
+              <br><strong>Fáza 2 – Meranie:</strong> IRRBB stres test ±200bps; VaR pre kreditné portfólio; PD (pravdepodobnosť defaultu) na základe historických dát.
+              <br><strong>Fáza 3 – Rizikový apetít:</strong> ALCO schváli max. citlivosť NII na posun ÚS o 200bps = max. –15%.
+              <br><strong>Fáza 4 – Hedging/Nástroje:</strong> Treasury uzatvorí IRS swap (platí fixné, dostáva variabilné) → neutralizuje úrokové riziko.
+              <br><strong>Fáza 5 – Monitoring:</strong> Mesačný reporting na ALCO; sledovanie gap reportu, LCR, NII senzitivity.
+            </div>
+          </div>
+        </div>
+        <div class="card card-practical">
+          <div class="card-header"><div class="card-icon icon-practical">💜</div><span class="card-label label-practical">Praktické vzťahy</span></div>
+          <ul>
+            <li>Ak <span class="kw-p">banka prekročí rizikový apetít</span> → <span class="kw-r">regulátor môže nariediť nápravné opatrenia (SREP)</span></li>
+            <li>Ak <span class="kw-p">poisťovňa má nedostatok kapitálu (Solvency II)</span> → <span class="kw-r">musí znížiť rizikové expozíciou alebo navýšiť kapitál</span></li>
+            <li>Ak <span class="kw-p">Basel CCyB sa aktivuje</span> → <span class="kw-r">banky musia tvoriť viac kapitálu → menej úverov</span></li>
+            <li>Ak <span class="kw-p">poisťovňa prenáša riziko cez ZAI</span> → <span class="kw-g">SCR klesá → menej potrebný kapitál</span></li>
+            <li>Ak <span class="kw-p">banka zlyháva (BRRD)</span> → <span class="kw-g">SRB iniciuje resolution → bail-in (straty pre investorov, nie daňových poplatníkov)</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="showSection(15)">← Okruh 15</button>
+        <button class="nav-btn" onclick="showSection('home')">⌂ Domov</button>
+      </div>
+    </div>
+
+  </div><!-- end main -->
+</div><!-- end layout -->
+
+<script>
+  let currentSection = 'home';
+
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar) sidebar.classList.toggle('open');
+  }
+
+  function closeSidebarOnMobile() {
+    if (window.innerWidth <= 760) {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) sidebar.classList.remove('open');
+    }
+  }
+
+  function showSection(id) {
+    document.getElementById('section-' + currentSection).classList.remove('active');
+    const oldNav = document.getElementById('nav-' + currentSection);
+    if (oldNav) oldNav.classList.remove('active');
+
+    currentSection = id;
+    document.getElementById('section-' + id).classList.add('active');
+    const newNav = document.getElementById('nav-' + id);
+    if (newNav) newNav.classList.add('active');
+
+    // also clear active from sidebar home
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    if (newNav) newNav.classList.add('active');
+    if (id === 'home') {
+      document.querySelector('.nav-item').classList.add('active');
+    }
+
+    closeSidebarOnMobile();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function searchOkruhy(val) {
+    if (!val) {
+      document.querySelectorAll('.nav-item').forEach(el => el.style.display = '');
+      document.querySelectorAll('.home-card').forEach(el => el.style.display = '');
+      return;
+    }
+    const q = val.toLowerCase();
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+    document.querySelectorAll('.home-card').forEach(el => {
+      el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 760) {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) sidebar.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
